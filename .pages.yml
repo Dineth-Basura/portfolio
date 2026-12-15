@@ -82,6 +82,9 @@ content:
       - name: demo
         label: Demo
         type: string
+      - name: demoLabel
+        label: Demo button text
+        type: string
       - name: visual
         label: Visual
         type: select

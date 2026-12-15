@@ -1,0 +1,24 @@
+{
+  "name": "Soul27",
+  "tagline": "A quiet, ad-free music player for Android.",
+  "source": "https://github.com/Dineth-Basura/Soul27",
+  "minAndroid": "Android 8.0+",
+  "releases": [
+    {
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "date": "2026-12-15",
+      "apk": "/soul27/Soul27-1.0.0.apk",
+      "size": 15592465,
+      "sha256": "5f9d1bae07c4f0372044e6506fdb2017be15971ce65d4385838e8a9d49a1db33",
+      "notes": [
+        "First release of Soul27.",
+        "Free streaming with no ads, background play and offline downloads.",
+        "Synced lyrics and full-screen karaoke mode.",
+        "Equalizer, bass boost, normalizer, crossfade and sleep timer.",
+        "Smart mixes, recommendations and playlist import from YouTube or Spotify links.",
+        "Home screen widget and Android Auto."
+      ]
+    }
+  ]
+}

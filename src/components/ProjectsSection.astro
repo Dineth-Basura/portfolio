@@ -23,7 +23,7 @@ const categories=['All',...new Set(projects.map(p=>p.data.category))];
     <ul class="tech-list">{p.data.technologies.map(t=><li>#{t}</li>)}</ul>
     <span class="project-image-label">{p.data.image&&p.data.imageType==='screenshot'?'PROJECT PREVIEW':'CONCEPT VISUAL'}</span>
     <div class="project-links">
-     {p.data.demo?<a class="project-action project-action-primary" href={p.data.demo} target="_blank" rel="noopener noreferrer">Demo<Icon name="arrow" size={15}/></a>:<a class="project-action project-action-primary" href={`/projects/${p.id}/`}>Details<Icon name="arrow" size={15}/></a>}
+     {p.data.demo?(p.data.demo.startsWith('/')?<a class="project-action project-action-primary" href={p.data.demo}>{p.data.demoLabel||'Demo'}<Icon name="arrow" size={15}/></a>:<a class="project-action project-action-primary" href={p.data.demo} target="_blank" rel="noopener noreferrer">{p.data.demoLabel||'Demo'}<Icon name="arrow" size={15}/></a>):<a class="project-action project-action-primary" href={`/projects/${p.id}/`}>Details<Icon name="arrow" size={15}/></a>}
      <a class="project-action project-action-code" href={p.data.repository} target="_blank" rel="noopener noreferrer" aria-label={`${p.data.title} code on GitHub`}><Icon name="github" size={15}/>Code</a>
     </div>
    </div>
