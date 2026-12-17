@@ -5,6 +5,7 @@ import ThreatIntel from '../components/ThreatIntel.astro';
 import DinuAssistant from '../components/DinuAssistant.astro';
 import Icon from '../components/Icon.astro';
 import GuardianHero from '../components/GuardianHero.astro';
+import LiquidAmbient from '../components/LiquidAmbient.astro';
 import IdentitySignal from '../components/IdentitySignal.astro';
 import {profile,site} from '../lib/data';
 import security from '../data/security.json';
@@ -50,7 +51,7 @@ const knowledge = [
 ];
 ---
 <Layout>
-  <div class="liquid-ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+  <LiquidAmbient/>
   <GuardianHero/>
   <div class="signal-strip" data-motion role="group" aria-label="Technologies">
     <div class="signal-track">

@@ -1,0 +1,55 @@
+---
+import '../styles/liquid.css';
+const waves = [
+  {y: 0, amp: 70, len: 720, w: 1.2},
+  {y: 46, amp: 54, len: 960, w: .8},
+  {y: 96, amp: 86, len: 1200, w: .6},
+];
+const wavePath = ({y, amp, len}: {y: number; amp: number; len: number}) => {
+  let d = `M0 ${300 + y}`;
+  for (let x = 0; x < 4320; x += len / 2) {
+    const dir = (x / (len / 2)) % 2 === 0 ? -1 : 1;
+    d += ` Q${x + len / 4} ${300 + y + dir * amp} ${x + len / 2} ${300 + y}`;
+  }
+  return d;
+};
+---
+<div class="liquid-ambient" aria-hidden="true">
+ <i></i><i></i><i></i>
+ <svg class="liquid-waves" viewBox="0 0 1440 600" preserveAspectRatio="none">
+  <defs>
+   <linearGradient id="liquid-wave-stroke" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#ff8152" stop-opacity="0"/>
+    <stop offset=".35" stop-color="#ff8152" stop-opacity=".55"/>
+    <stop offset=".7" stop-color="#ffb08f" stop-opacity=".35"/>
+    <stop offset="1" stop-color="#ff8152" stop-opacity="0"/>
+   </linearGradient>
+  </defs>
+  {waves.map((wave, index) => <path class={`liquid-wave wave-${index}`} d={wavePath(wave)} stroke-width={wave.w} data-len={wave.len} data-rate={[.35,-.22,.14][index]}/>)}
+ </svg>
+</div>
+<script>
+ // Scroll-linked liquid motion: light pools drift and turn, and the copper
+ // wave lines flow sideways and rise as the visitor scrolls the homepage.
+ const layer=document.querySelector<HTMLElement>('.liquid-ambient');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const waves=Array.from(document.querySelectorAll<SVGPathElement>('.liquid-wave'));
+ if(layer){
+  let frame=0,current=scrollY,target=scrollY,velocity=0;
+  const apply=()=>{
+   frame=0;const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+   const step=reduced.matches?1:.12;const prev=current;current+=(target-current)*step;
+   velocity+=((current-prev)-velocity)*.15;
+   const progress=Math.min(1,current/max);
+   layer.style.setProperty('--sy',current.toFixed(1));
+   layer.style.setProperty('--sp',progress.toFixed(4));
+   layer.style.setProperty('--sv',Math.max(-1,Math.min(1,velocity/40)).toFixed(3));
+   layer.style.setProperty('--hero',Math.min(1,current/(innerHeight*.7)).toFixed(3));
+   waves.forEach(w=>{const len=Number(w.dataset.len),rate=Number(w.dataset.rate);const x=((current*rate)%len+len)%len;w.setAttribute('transform',`translate(${(-x).toFixed(1)} 0)`);});
+   if(Math.abs(target-current)>.5||Math.abs(velocity)>.05)frame=requestAnimationFrame(apply);
+  };
+  const onScroll=()=>{target=scrollY;if(!frame)frame=requestAnimationFrame(apply);};
+  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});
+  reduced.addEventListener('change',onScroll);apply();
+ }
+</script>
