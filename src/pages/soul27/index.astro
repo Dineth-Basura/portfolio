@@ -63,7 +63,11 @@ const icons: Record<string, string> = {
     <span class="label">Download APK</span>
     <small>v{latest.versionName} · {mb(latest.size)}</small>
    </a>
-   <p class="meta rise" style="--i:5">{soul27.minAndroid} · Released {day(latest.date)}</p>
+   <a class="download alt rise" style="--i:5" href={soul27.windows.url}>
+    <span class="label">Windows installer</span>
+    <small>v{soul27.windows.versionName} · {mb(soul27.windows.size)}</small>
+   </a>
+   <p class="meta rise" style="--i:6">APK for {soul27.minAndroid} · Installer for {soul27.windows.minWindows} · Released {day(latest.date)}</p>
   </header>
 
   <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
@@ -89,7 +93,7 @@ const icons: Record<string, string> = {
   <section>
    <h2 data-reveal>Install</h2>
    <ol class="steps">
-    <li data-reveal style="--i:0"><b>1</b><span>Download the APK on your Android phone.</span></li>
+    <li data-reveal style="--i:0"><b>1</b><span>Download the APK on your Android phone, or the Windows installer on your PC.</span></li>
     <li data-reveal style="--i:1"><b>2</b><span>Open it, and allow your browser to install unknown apps when asked.</span></li>
     <li data-reveal style="--i:2"><b>3</b><span>Tap Install. Later versions show up inside the app as an update.</span></li>
    </ol>
@@ -176,6 +180,10 @@ const icons: Record<string, string> = {
  @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
  .download small{font-weight:600;font-size:.75rem;opacity:.75}
  .download:hover,.download:focus-visible{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 48px rgba(227,166,64,.42)}
+ .download.alt{margin-left:.75rem;background:transparent;color:var(--gold);border:1px solid rgba(227,166,64,.55);box-shadow:none}
+ .download.alt::after{display:none}
+ .download.alt:hover,.download.alt:focus-visible{background:rgba(227,166,64,.1);box-shadow:0 10px 30px rgba(227,166,64,.15)}
+ @media (max-width:520px){.download.alt{margin-left:0;margin-top:.75rem}.hero .download{display:flex;max-width:18rem;margin-left:auto;margin-right:auto}}
  .download.small{margin:0 0 1.75rem;padding:.75rem 2rem;font-size:.95rem}
  a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
  .meta{color:var(--faint);font-size:.8rem;margin-top:1rem}

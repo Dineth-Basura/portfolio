@@ -1,6 +1,6 @@
 {
   "name": "Soul27",
-  "tagline": "A quiet, ad-free music player for Android.",
+  "tagline": "A quiet, ad-free music player for Android and Windows.",
   "source": "https://github.com/Dineth-Basura/Soul27",
   "minAndroid": "Android 8.0+",
   "releases": [
@@ -20,5 +20,11 @@
         "Home screen widget and Android Auto."
       ]
     }
-  ]
+  ],
+  "windows": {
+    "versionName": "1.0.0",
+    "url": "https://github.com/Dineth-Basura/portfolio/releases/download/soul27-windows-1.0.0/Soul27-Setup-1.0.0.exe",
+    "size": 117983425,
+    "minWindows": "Windows 10 / 11 (64-bit)"
+  }
 }
