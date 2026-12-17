@@ -1,0 +1,41 @@
+/* Liquid backdrop: molten-copper surface behind the homepage hero */
+.liquid-backdrop{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:#08090b}
+.liquid-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+.liquid-ready .liquid-canvas{opacity:1}
+.liquid-ready .liquid-fallback{opacity:0}
+.liquid-veil{position:absolute;inset:0;background:
+ radial-gradient(120% 90% at 0% 45%,#08090bcc 0%,#08090b66 38%,transparent 62%),
+ linear-gradient(180deg,transparent 78%,#08090b 100%)}
+.liquid-veil:after{content:'';position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* CSS fallback when WebGL is unavailable */
+.liquid-fallback{position:absolute;inset:0;transition:opacity 1.2s ease}
+.liquid-fallback i{position:absolute;border-radius:42% 58% 63% 37%/45% 38% 62% 55%;background:radial-gradient(circle at 35% 35%,#ff7a4466,#5a1f0a33 45%,transparent 70%);animation:liquid-morph 22s ease-in-out infinite alternate}
+.liquid-fallback i:nth-child(1){width:56vw;height:56vw;max-width:820px;max-height:820px;right:-8%;top:-18%}
+.liquid-fallback i:nth-child(2){width:38vw;height:38vw;max-width:560px;max-height:560px;right:22%;bottom:-22%;animation-duration:28s;animation-delay:-9s;opacity:.7}
+.liquid-fallback i:nth-child(3){width:30vw;height:30vw;max-width:420px;max-height:420px;left:-10%;top:10%;animation-duration:34s;animation-delay:-4s;opacity:.35}
+@keyframes liquid-morph{
+ 0%{transform:translate3d(0,0,0) rotate(0deg) scale(1);border-radius:42% 58% 63% 37%/45% 38% 62% 55%}
+ 50%{transform:translate3d(-3%,4%,0) rotate(40deg) scale(1.08);border-radius:58% 42% 38% 62%/60% 55% 45% 40%}
+ 100%{transform:translate3d(4%,-3%,0) rotate(80deg) scale(.96);border-radius:38% 62% 52% 48%/40% 62% 38% 60%}}
+
+/* Ambient liquid light that drifts behind the rest of the homepage */
+.liquid-ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
+.liquid-ambient i{position:absolute;width:62vmax;height:62vmax;border-radius:46% 54% 57% 43%/52% 41% 59% 48%;will-change:transform;
+ background:radial-gradient(circle at 40% 40%,var(--liquid-a) 0%,var(--liquid-b) 38%,transparent 68%);animation:liquid-drift 46s ease-in-out infinite alternate}
+.liquid-ambient i:nth-child(1){right:-24vmax;top:-18vmax}
+.liquid-ambient i:nth-child(2){left:-28vmax;top:34vh;width:54vmax;height:54vmax;animation-duration:58s;animation-delay:-20s}
+.liquid-ambient i:nth-child(3){right:8vw;bottom:-36vmax;width:48vmax;height:48vmax;animation-duration:64s;animation-delay:-34s;opacity:.8}
+:root{--liquid-a:#ff7a4414;--liquid-b:#ff7a440a}
+:root[data-theme='dark']{--liquid-a:#ff6a2b2a;--liquid-b:#ff6a2b0f}
+@keyframes liquid-drift{
+ 0%{transform:translate3d(0,0,0) rotate(0deg) scale(1);border-radius:46% 54% 57% 43%/52% 41% 59% 48%}
+ 33%{transform:translate3d(-6vw,5vh,0) rotate(50deg) scale(1.08);border-radius:60% 40% 44% 56%/42% 58% 42% 58%}
+ 66%{transform:translate3d(4vw,-4vh,0) rotate(110deg) scale(.94);border-radius:40% 60% 62% 38%/58% 44% 56% 42%}
+ 100%{transform:translate3d(-2vw,7vh,0) rotate(160deg) scale(1.04);border-radius:52% 48% 38% 62%/46% 60% 40% 54%}}
+main:has(.liquid-ambient) .command-band{background:color-mix(in srgb,var(--surface) 72%,transparent)}
+
+@media (prefers-reduced-motion:reduce){
+ .liquid-fallback i,.liquid-ambient i{animation:none}
+}
