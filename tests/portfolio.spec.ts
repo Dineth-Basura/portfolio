@@ -50,3 +50,10 @@ test('no JavaScript and reduced motion remain usable',async({browser})=>{
  const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:800}});const page=await ctx.newPage();await page.goto('http://127.0.0.1:4321/');await expect(page.locator('h1')).toBeVisible();await expect(page.locator('.project')).toHaveCount(13);await expect(page.locator('.project-filters')).toBeHidden();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await ctx.close();
  const reduced=await browser.newContext({reducedMotion:'reduce'});const reducedPage=await reduced.newPage();await reducedPage.goto('http://127.0.0.1:4321/');await expect(reducedPage.locator('.motion-toggle')).toBeHidden();await expect(reducedPage.locator('.wave path').first()).toHaveCSS('animation-name','none');await reduced.close();
 });
+
+test('every credential shows its issuer logo and the About links show theirs',async({page})=>{
+ await page.goto('/');const rows=page.locator('[data-credential]');const logos=rows.locator('.issuer img');
+ await expect(logos).toHaveCount(await rows.count());
+ for(const logo of await logos.all()){await logo.scrollIntoViewIfNeeded();await expect.poll(()=>logo.evaluate((image:HTMLImageElement)=>image.naturalWidth)).toBeGreaterThan(0);}
+ await expect(page.locator('#about .logo-link .logo svg')).toHaveCount(3);
+});

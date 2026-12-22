@@ -131,6 +131,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
 .statement{font-size:clamp(1.75rem,3.3vw,3.125rem);font-weight:500;line-height:1.08;letter-spacing:-.03em;word-spacing:.04em;text-wrap:balance}
 .about-detail>p{max-width:42ch;color:var(--soft)}
 .links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}
+.logo-links{gap:8px 28px}
+.logo-link{display:grid;justify-items:center;gap:4px}
+.logo{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;color:var(--mark);background:var(--tile);transition:transform .45s var(--ease)}
+.logo-linkedin{--mark:#0a66c2;--tile:#dfe9fa}
+.logo-github{--mark:#1c1413;--tile:#e6e2f6}
+.logo-contact{--mark:#ad3f0b;--tile:#ffe3d2}
+.logo-link:hover .link{color:var(--ember);background-size:0 1px}
+.logo-link:is(:hover,:focus-visible) .logo{transform:translateY(-3px) rotate(-4deg) scale(1.06)}
 
 /* ---------- Projects ---------- */
 .projects{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,3vw,48px) var(--gap);margin-bottom:20px}
@@ -198,8 +206,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
 .intel-foot p{flex:1 1 260px;color:var(--soft);font-size:var(--small)}
 
 /* ---------- Credentials ---------- */
-.credentials li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 8.5rem;align-items:center;gap:0 var(--gap);min-height:62px;padding-block:8px;border-top:1px solid var(--rule)}
+.credentials li{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1fr) 8.5rem;align-items:center;gap:0 20px;min-height:62px;padding-block:8px;border-top:1px solid var(--rule)}
 .credentials li:last-child{border-bottom:1px solid var(--rule)}
+.issuer{display:grid;place-items:center;overflow:clip;width:44px;height:44px;border-radius:50%;color:#1c1413;font-weight:500;background:#fff;box-shadow:0 0 0 1px var(--rule);transition:transform .45s var(--ease)}
+.issuer img{width:100%;height:100%;object-fit:cover}
+.credentials li:is(:hover,:focus-within) .issuer{transform:scale(1.14) rotate(-6deg)}
 .credentials p{color:var(--soft);font-size:1rem}
 .credentials li>.link{justify-self:end}
 
@@ -375,7 +386,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
   .projects:not(.is-filtered) .project-row .project-cover{grid-area:auto;margin:0;border-radius:10px}
   .projects:not(.is-filtered) .project-row :is(h3,.project-links){grid-area:auto}
   .projects:not(.is-filtered) .project-row p{display:none}
-  .arsenal,.activities,.credentials li{grid-template-columns:1fr}
+  .arsenal,.activities{grid-template-columns:1fr}
+  .credentials li{grid-template-columns:44px minmax(0,1fr);column-gap:16px}
+  .credentials .issuer{grid-row:1/span 2;align-self:start;margin-top:2px}
+  .credentials li>:not(.issuer){grid-column:2}
   .credentials li{padding-block:14px 6px}
   .credentials li:not(:has(>.link)){padding-bottom:14px}
   .credentials li>.link{justify-self:start}

@@ -159,6 +159,11 @@ content:
         label: Issuer
         type: string
         required: true
+      - name: logo
+        label: Issuer logo
+        type: image
+        options:
+          media: images
       - *a1
       - *a2
       - name: featured

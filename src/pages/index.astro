@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import Liquid from '../components/Liquid.astro';
 import Wave from '../components/Wave.astro';
 import ProjectsSection from '../components/ProjectsSection.astro';
+import LogoLink from '../components/LogoLink.astro';
 import Capabilities from '../components/Capabilities.astro';
 import ThreatIntel from '../components/ThreatIntel.astro';
 import Credentials from '../components/Credentials.astro';
@@ -40,10 +41,10 @@ const knowledge = [
     <p class="statement">{profile.bio.split(' ').map(word => <><span>{word}</span>{' '}</>)}</p>
     <div class="about-detail">
       <p>{profile.aboutDetail}</p>
-      <ul class="links">
-        <li><a class="link" href={profile.linkedin}>LinkedIn</a></li>
-        <li><a class="link" href={profile.github}>GitHub</a></li>
-        <li><a class="link" href="#contact">Contact</a></li>
+      <ul class="links logo-links">
+        <li><LogoLink href={profile.linkedin} label="LinkedIn" logo="linkedin"/></li>
+        <li><LogoLink href={profile.github} label="GitHub" logo="github"/></li>
+        <li><LogoLink href="#contact" label="Contact" logo="contact"/></li>
       </ul>
     </div>
   </section>
