@@ -21,24 +21,24 @@
       "id": "about"
     },
     {
-      "label": "Arsenal",
-      "id": "arsenal"
+      "label": "Projects",
+      "id": "projects"
     },
     {
-      "label": "Live Intel",
-      "id": "intel"
+      "label": "Arsenal",
+      "id": "arsenal"
     },
     {
       "label": "Skills",
       "id": "skills"
     },
     {
-      "label": "Credentials",
-      "id": "certifications"
+      "label": "Live Intel",
+      "id": "intel"
     },
     {
-      "label": "Projects",
-      "id": "projects"
+      "label": "Credentials",
+      "id": "certifications"
     },
     {
       "label": "Journey",

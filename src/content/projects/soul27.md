@@ -1,6 +1,6 @@
 ---
 title: Soul27
-category: Other
+category: Mobile App
 description: An ad-free Android music player with streaming, offline downloads and playlists, in a dark amber and gold design. Download the APK from the Soul27 releases page.
 technologies:
   - Kotlin

@@ -1,5 +1,5 @@
 import { useRef, useState, type SubmitEvent } from 'react';
-import { ArrowUpRight, LoaderCircle, CheckCircle2, AlertCircle } from 'lucide-react';
+import { LoaderCircle, CheckCircle2, AlertCircle } from 'lucide-react';
 
 type Copy = {
   accessKey:string; nameLabel:string; emailLabel:string; subjectLabel:string; messageLabel:string;
@@ -45,7 +45,7 @@ export default function ContactForm({copy,fromName}:Props){
     </div>
     <input type="hidden" name="subject" value={copy.defaultSubject}/>
     <div className="form-field"><label htmlFor="contact-message">{copy.messageLabel}<span aria-hidden="true"> *</span></label><textarea id="contact-message" name="message" placeholder="Tell me about your project or opportunity…" rows={6} required maxLength={5000}/></div>
-    <button type="submit" className="button primary contact-submit" disabled={status==='pending'}>{status==='pending'?copy.pendingLabel:copy.submitLabel}{status==='pending'?<LoaderCircle size={18} className="form-spinner" aria-hidden="true"/>:<ArrowUpRight size={18} aria-hidden="true"/>}</button>
+    <button type="submit" className="button solid contact-submit" disabled={status==='pending'}>{status==='pending'?copy.pendingLabel:copy.submitLabel}{status==='pending'?<LoaderCircle size={18} className="form-spinner" aria-hidden="true"/>:null}</button>
     <div className={`form-result result-${status}`} role="status" aria-live="polite" aria-atomic="true">{status==='success'?<><CheckCircle2 size={18} aria-hidden="true"/><span>{copy.successMessage}</span></>:status==='error'?<><AlertCircle size={18} aria-hidden="true"/><span>{copy.errorMessage}</span></>:null}</div>
     <p className="form-privacy">{copy.privacyNote}</p>
   </form>;

@@ -1,0 +1,6 @@
+---
+interface Props {mode?:'flood'|'drift';seed?:number}
+const {mode='flood',seed=0}=Astro.props;
+---
+<div class:list={['liquid',`liquid-${mode}`]} aria-hidden="true"><canvas data-liquid={mode} data-seed={seed} width="2" height="2"></canvas></div>
+<script>import '../scripts/liquid';</script>

@@ -1,0 +1,15 @@
+---
+// The liquid edge between a copper band and the page. Two seamless waves slide
+// past each other; `flip` pours the edge upward into the band that follows.
+interface Props {flip?:boolean}
+const {flip=false}=Astro.props;
+const wave=(length:number,height:number)=>{
+  let d=`M0 60`;
+  for(let x=0;x<2880;x+=length)d+=` q${length/4} ${-height} ${length/2} 0 t${length/2} 0`;
+  return `${d} V120 H0Z`;
+};
+---
+<svg class:list={['wave',{'wave-flip':flip}]} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path class="wave-back" d={wave(1440,70)}/>
+  <path class="wave-front" d={wave(720,44)}/>
+</svg>

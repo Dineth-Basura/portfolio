@@ -8,7 +8,7 @@ const sitePath = z.string().regex(/^\/(?!\/)/,'Use a path on this site, like /so
 const projects = defineCollection({
   loader: glob({pattern:'**/*.md',base:'./src/content/projects'}),
   schema: z.object({
-    title: z.string().min(1), category: z.enum(['Cybersecurity','Full Stack','AI / Computer Vision','Other']),
+    title: z.string().min(1), category: z.enum(['Cybersecurity','Full Stack','AI / Computer Vision','Mobile App','Other']),
     description: z.string().min(1), technologies: z.array(z.string()).default([]), date: z.string().optional(),
     order: z.number().default(100), featured: z.boolean().default(false), visible: z.boolean().default(true),
     repository: link, additionalRepositories: z.array(link).default([]), demo: z.union([link,sitePath,z.literal('')]).optional(), demoLabel: z.string().optional(),
