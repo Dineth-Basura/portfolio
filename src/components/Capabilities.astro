@@ -1,32 +1,28 @@
 ---
-import Icon from './Icon.astro';
 import security from '../data/security.json';
 import {skills} from '../lib/data';
 interface Props {projectIds:Set<string>}
 const {projectIds}=Astro.props;
 const programming=security.groups.at(-1)!;
 const disciplines=security.groups.slice(0,-1);
+const languages=[...new Set([...programming.tools,...skills.stack.map(tool=>tool.name)])];
 const related=(id?:string)=>id&&projectIds.has(id)?`/projects/${id}/`:undefined;
 ---
-<section id="arsenal" class="wrap section">
+<section id="arsenal" class="wrap section split">
   <h2>From discovery to defense</h2>
   <div class="arsenal">
-    {disciplines.map(group=><article class="discipline" data-reveal>
-      <div><h3>{group.name}</h3><p>{group.summary}</p></div>
+    {disciplines.map(group=><article data-reveal>
+      <h3>{group.name}</h3>
       <ul class="tools">{group.tools.map(tool=><li>{tool}</li>)}</ul>
-      {related(group.project)&&<a class="link" href={related(group.project)}>Related project <Icon name="arrow" size={18}/></a>}
+      {related(group.project)&&<a class="link" href={related(group.project)} aria-label={`Related project for ${group.name}`}>Related project</a>}
     </article>)}
   </div>
 </section>
 
-<section id="skills" class="wrap section skills">
-  <div class="skills-intro">
-    <h2>What I build with</h2>
-    <p>{programming.summary}</p>
-    <ul class="tools">{programming.tools.map(tool=><li>{tool}</li>)}</ul>
-    {related(programming.project)&&<a class="link" href={related(programming.project)}>Related project <Icon name="arrow" size={18}/></a>}
+<section id="skills" class="wrap section split">
+  <h2>What I build with</h2>
+  <div>
+    <ul class="tools languages">{languages.map(name=><li>{name}</li>)}</ul>
+    {related(programming.project)&&<a class="link" href={related(programming.project)} aria-label={`Related project for ${programming.name}`}>Related project</a>}
   </div>
-  <ul class="stack" aria-label="Technology stack">
-    {skills.stack.map(tool=><li data-reveal><span><img src={tool.icon} alt="" width="34" height="34" loading="lazy" decoding="async"/></span>{tool.name}</li>)}
-  </ul>
 </section>

@@ -8,8 +8,6 @@ import Capabilities from '../components/Capabilities.astro';
 import ThreatIntel from '../components/ThreatIntel.astro';
 import Credentials from '../components/Credentials.astro';
 import DinuAssistant from '../components/DinuAssistant.astro';
-import IdentitySignal from '../components/IdentitySignal.astro';
-import Icon from '../components/Icon.astro';
 import {profile,site} from '../lib/data';
 import security from '../data/security.json';
 import {getCollection} from 'astro:content';
@@ -35,7 +33,7 @@ const knowledge = [
 ---
 <Layout>
   <Liquid slot="backdrop" mode="drift" seed={20}/>
-  <Hero degree={degree}/>
+  <Hero/>
 
   <section id="about" class="wrap section about">
     <h2 class="sr-only">About</h2>
@@ -43,9 +41,9 @@ const knowledge = [
     <div class="about-detail">
       <p>{profile.aboutDetail}</p>
       <ul class="links">
-        <li><a class="link" href={profile.linkedin}><Icon name="linkedin" size={18}/> LinkedIn</a></li>
-        <li><a class="link" href={profile.github}><Icon name="github" size={18}/> GitHub</a></li>
-        <li><a class="link" href="#contact"><Icon name="mail" size={18}/> Contact</a></li>
+        <li><a class="link" href={profile.linkedin}>LinkedIn</a></li>
+        <li><a class="link" href={profile.github}>GitHub</a></li>
+        <li><a class="link" href="#contact">Contact</a></li>
       </ul>
     </div>
   </section>
@@ -67,12 +65,9 @@ const knowledge = [
     <section id="activities">
       <h2>Beyond the classroom</h2>
       <ul class="activities">{security.activities.map(activity => <li data-reveal>
-        {activity.logo && <span class="logo"><img src={activity.logo} alt="" width="56" height="56" loading="lazy"/></span>}
-        <div>
-          <h3>{activity.title}</h3>
-          <p>{activity.description}</p>
-          {activity.url && <a class="link" href={activity.url}>{activity.action} <Icon name="arrow" size={18}/></a>}
-        </div>
+        <h3>{activity.title}</h3>
+        <p>{activity.description}</p>
+        {activity.url && <a class="link" href={activity.url}>{activity.action}</a>}
       </li>)}</ul>
     </section>
   </div>
@@ -82,16 +77,14 @@ const knowledge = [
     <Wave flip/>
     <div class="wrap">
       <h2>Let's build something secure</h2>
-      <div class="finale-copy">
-        <p>Interested in discussing a cybersecurity internship, project, or collaboration? Let's connect.</p>
+      <div class="finale-foot">
         <a class="finale-email" href={'mailto:'+profile.email}>{profile.email}</a>
         <div class="actions">
+          <a class="link" href={profile.linkedin}>LinkedIn</a>
+          <a class="link" href={profile.github}>GitHub</a>
           <a href="/contact/" class="button solid">Open contact form</a>
-          <a class="button line" href={profile.linkedin}><Icon name="linkedin" size={18}/> LinkedIn</a>
-          <a class="button line" href={profile.github}><Icon name="github" size={18}/> GitHub</a>
         </div>
       </div>
-      <IdentitySignal/>
     </div>
   </section>
   <DinuAssistant entries={knowledge}/>

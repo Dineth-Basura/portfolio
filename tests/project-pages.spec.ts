@@ -10,9 +10,10 @@ test('every project is on the page at once and filters narrow the list',async({p
  await filters.first().click();await expect(visible).toHaveCount(13);
 });
 
-test('credentials filter by type',async({page})=>{
- await page.goto('/');const rows=page.locator('[data-credential]:visible');const all=await rows.count();
- await page.getByRole('button',{name:'Certifications',exact:true}).click();const certifications=await rows.count();
- await page.getByRole('button',{name:'Training',exact:true}).click();expect(certifications+await rows.count()).toBe(all);
- await page.locator('#certifications').getByRole('button',{name:'All',exact:true}).click();await expect(rows).toHaveCount(all);
+test('listed projects reveal their cover on hover and keyboard focus',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto('/');
+ const row=page.locator('.project-row').first();const cover=row.locator('.project-cover');
+ await expect(cover).toHaveCSS('opacity','0');await row.hover();await expect(cover).toHaveCSS('opacity','1');
+ await page.mouse.move(0,0);await expect(cover).toHaveCSS('opacity','0');
+ await row.locator('h3 a').focus();await page.keyboard.press('Tab');await expect(cover).toHaveCSS('opacity','1');
 });

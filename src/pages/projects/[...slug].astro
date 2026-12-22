@@ -1,7 +1,6 @@
 ---
 import {getCollection,render} from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import Icon from '../../components/Icon.astro';
 import ProjectVisual from '../../components/ProjectVisual.astro';
 import {site} from '../../lib/data';
 export async function getStaticPaths(){return (await getCollection('projects',({data})=>data.visible)).map(project=>({params:{slug:project.id},props:{project}}));}
@@ -22,8 +21,8 @@ const external=(url:string)=>url.startsWith('/')?{}:{target:'_blank',rel:'noopen
         <h1>{p.title}</h1>
         <p class="case-intro">{p.description}</p>
         <div class="actions">
-          <a class="button solid" href={p.repository} target="_blank" rel="noopener noreferrer"><Icon name="github" size={18}/> View source</a>
-          {p.demo&&<a class="button line" href={p.demo} {...external(p.demo)}>{p.demoLabel||'Live demo'} <Icon name="arrow" size={18}/></a>}
+          <a class="button solid" href={p.repository} target="_blank" rel="noopener noreferrer">View source</a>
+          {p.demo&&<a class="link" href={p.demo} {...external(p.demo)}>{p.demoLabel||'Live demo'}</a>}
         </div>
       </div>
       <figure class="case-cover">
@@ -33,9 +32,9 @@ const external=(url:string)=>url.startsWith('/')?{}:{target:'_blank',rel:'noopen
     </header>
     <div class="case-body">
       <aside class="case-aside">
-        <h2>Technology stack</h2><ul>{p.technologies.map(t=><li>{t}</li>)}</ul>
-        {p.additionalRepositories.length>0&&<><h2>Related repositories</h2>{p.additionalRepositories.map((url,i)=><a class="link" href={url} target="_blank" rel="noopener noreferrer">Repository {i+1} <Icon name="arrow" size={18}/></a>)}</>}
-        <a class="link" href={site.cv} download>Download CV <Icon name="download" size={18}/></a>
+        <h2>Technology stack</h2><ul class="tools">{p.technologies.map(t=><li>{t}</li>)}</ul>
+        {p.additionalRepositories.length>0&&<><h2>Related repositories</h2>{p.additionalRepositories.map((url,i)=><a class="link" href={url} target="_blank" rel="noopener noreferrer">Repository {i+1}</a>)}</>}
+        <a class="link" href={site.cv} download>Download CV</a>
       </aside>
       <div class="prose">
         <Content/>

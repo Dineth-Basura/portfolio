@@ -37,7 +37,7 @@ void main(){
  vec3 low=vec3(.870,.290,.050);vec3 mid=vec3(.957,.380,.100);vec3 high=vec3(1.,.560,.270);
  vec3 c=mix(low,mid,smoothstep(.0,.55,h));
  c=mix(c,high,smoothstep(.55,1.,h)*.75);
- c*=.86+.22*lit;c+=vec3(1.,.80,.62)*sheen*.34;
+ c*=.86+.22*lit;c+=vec3(1.,.80,.62)*sheen*.2;
  c=max(c,vec3(.860,.285,.045));
  gl_FragColor=vec4(c,1.);
 }`;
@@ -78,7 +78,7 @@ function start(canvas: HTMLCanvasElement) {
     gl.uniform2f(u.mouse, x, y);
     gl.uniform1f(u.pull, pull);
     gl.uniform1f(u.scroll, drift ? flow * .55 : flow * .3);
-    gl.uniform1f(u.drift, drift ? .1 + energy * .16 : 0);
+    gl.uniform1f(u.drift, drift ? .05 + energy * .13 : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   const resize = () => {

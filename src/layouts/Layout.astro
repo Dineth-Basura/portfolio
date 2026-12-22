@@ -3,9 +3,9 @@ import {profile,site} from '../lib/data';
 import Icon from '../components/Icon.astro';
 import TerminalGate from '../components/terminal/TerminalGate.astro';
 import '../styles/global.css';
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/instrument-sans/wght.css';
 import '@fontsource/ibm-plex-mono/400.css';
-import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 interface Props { title?:string; description?:string; }
 const {title=site.title,description=site.description}=Astro.props;
 const canonical=Astro.site?new URL(Astro.url.pathname,Astro.site):undefined;
@@ -23,7 +23,7 @@ const nav=site.navigation.filter(n=>(n.id!=='certifications'||site.showCertifica
  {canonical&&<meta property="og:url" content={canonical}/>}
  <meta property="og:image" content={Astro.site?new URL(site.socialImage,Astro.site):site.socialImage}/><meta property="og:image:alt" content={`${profile.name} — cybersecurity and software development`}/>
  <meta name="twitter:card" content="summary_large_image"/>
- <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin/>
+ <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin/>
  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
  {Astro.site&&<link rel="sitemap" href="/sitemap-index.xml"/>}
  <script is:inline>(()=>{const root=document.documentElement;let theme='dark';try{const saved=localStorage.getItem('db-theme');if(saved==='light')theme=saved;if(localStorage.getItem('db-motion')==='off')root.classList.add('motion-off');}catch{}root.dataset.theme=theme;})()</script>
@@ -40,14 +40,14 @@ const nav=site.navigation.filter(n=>(n.id!=='certifications'||site.showCertifica
    <button class="icon-button terminal-mode-switch" type="button" aria-label="Switch to terminal mode" aria-haspopup="dialog" aria-controls="security-terminal-dialog" title="Terminal mode" hidden><Icon name="terminal"/></button>
    {home&&<button class="icon-button motion-toggle" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion" hidden><Icon name="pause" class="icon-pause"/><Icon name="play" class="icon-play"/></button>}
    <button class="icon-button theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><Icon name="sun"/></button>
-   <a class="button line header-cv" href={site.cv} download>CV <Icon name="download" size={16}/></a>
+   <a class="header-cv" href={site.cv} download>CV</a>
    <button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><Icon name="menu"/></button>
   </div>
  </header>
  <noscript><nav class="nojs-nav" aria-label="Section navigation">{nav.map(n=><a href={navHref(n.id)}>{n.label}</a>)}</nav><style>.menu-toggle,.theme-toggle{display:none!important}</style></noscript>
  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>{nav.map(n=><a href={navHref(n.id)}>{n.label}</a>)}<a href={site.cv} download>Download CV <Icon name="download"/></a></nav>
  <main id="main"><slot/></main>
- <footer class="site-footer"><a class="mark" href="/" aria-label={`${profile.name}, home`}><span>DB</span></a><p>© {new Date().getFullYear()} {profile.name}. Built with curiosity.</p><a class="link" href="#main">Back to top</a></footer>
+ <footer class="site-footer"><p>© {new Date().getFullYear()} {profile.name}. Built with curiosity.</p><a class="link" href="#main">Back to top</a></footer>
  <script>
  const root=document.documentElement;
  const themeButton=document.querySelector<HTMLButtonElement>('.theme-toggle');

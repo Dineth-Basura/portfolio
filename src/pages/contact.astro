@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm';
 import {profile,site,contact} from '../lib/data';
 ---
@@ -11,13 +10,13 @@ import {profile,site,contact} from '../lib/data';
       <div class="contact-copy">
         <h1>{contact.title}</h1>
         <p>{contact.intro}</p>
-        <a class="contact-email" href={`mailto:${profile.email}`}><Icon name="mail" size={26}/>{profile.email}</a>
+        <a class="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
         <ul class="links">
-          <li><a class="link" href={profile.github} target="_blank" rel="noopener noreferrer"><Icon name="github" size={18}/> GitHub</a></li>
-          <li><a class="link" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" size={18}/> LinkedIn</a></li>
-          <li><a class="link" href={site.cv} download><Icon name="download" size={18}/> Download CV</a></li>
+          <li><a class="link" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a class="link" href={site.cv} download>Download CV</a></li>
         </ul>
-        <p class="place"><Icon name="pin" size={18}/>{profile.location}</p>
+        <p class="place">{profile.location}</p>
       </div>
       <div class="contact-card"><h2 class="sr-only">{contact.formTitle}</h2><ContactForm client:load copy={contact} fromName={`${profile.name} portfolio`}/></div>
     </div>

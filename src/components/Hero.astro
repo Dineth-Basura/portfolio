@@ -1,26 +1,21 @@
 ---
 import Liquid from './Liquid.astro';
 import Wave from './Wave.astro';
-import Icon from './Icon.astro';
 import {profile,site} from '../lib/data';
-interface Props {degree?:{title:string;organization:string}}
-const {degree}=Astro.props;
-const [first,...rest]=profile.name.toUpperCase().split(' ');
+const [first,...rest]=profile.name.split(' ');
 ---
 <section id="home" class="hero flood" data-flood>
   <Liquid/>
   <h1 class="hero-name"><span>{first}</span> <span>{rest.join(' ')}</span></h1>
   <div class="hero-copy">
     <p class="hero-role">Building tools. Strengthening defenses.</p>
-    <p>{profile.intro}</p>
     <div class="actions">
       <a class="button solid" href="#projects">Explore my work</a>
-      <a class="button line" href={site.cv} download>Download CV <Icon name="download" size={18}/></a>
+      <a class="link" href={site.cv} download>Download CV</a>
     </div>
   </div>
   <div class="hero-facts">
-    <p><strong>{profile.status}</strong></p>
-    {degree && <p>{degree.title},<br/>{degree.organization}</p>}
+    <p>{profile.status}</p>
     <p>{profile.location}</p>
   </div>
   <img class="hero-figure" src="/images/dineth-cutout.webp" srcset="/images/dineth-cutout-560.webp 560w, /images/dineth-cutout.webp 799w" sizes="(max-width: 760px) 300px, 520px" alt={profile.portraitAlt} width="799" height="1272" fetchpriority="high"/>

@@ -1,6 +1,6 @@
 ---
-// The liquid edge between a copper band and the page. Two seamless waves slide
-// past each other; `flip` pours the edge upward into the band that follows.
+// The liquid edge between a copper band and the page, one seamless sliding wave.
+// `flip` pours the edge upward into the band that follows.
 interface Props {flip?:boolean}
 const {flip=false}=Astro.props;
 const wave=(length:number,height:number)=>{
@@ -10,6 +10,5 @@ const wave=(length:number,height:number)=>{
 };
 ---
 <svg class:list={['wave',{'wave-flip':flip}]} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-  <path class="wave-back" d={wave(1440,70)}/>
   <path class="wave-front" d={wave(720,44)}/>
 </svg>

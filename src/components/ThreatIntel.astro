@@ -1,10 +1,7 @@
----
-import Icon from './Icon.astro';
----
 <section id="intel" class="wrap section">
   <div class="section-head">
     <div><h2>Known exploited vulnerabilities</h2><p>Live from the CISA catalog of flaws attackers are using right now.</p></div>
-    <a class="link" href="https://github.com/cisagov/kev-data">Official feed <Icon name="arrow" size={18}/></a>
+    <a class="link" href="https://github.com/cisagov/kev-data">Official feed</a>
   </div>
   <div class="intel" data-intel>
     <div class="intel-chart">
@@ -16,12 +13,12 @@ import Icon from './Icon.astro';
       <div class="controls" data-intel-controls hidden>
         <label>Search the catalog <input id="intel-search" type="search" data-intel-search maxlength="100" placeholder="CVE, vendor, product"/></label>
         <label>Sort by <select id="intel-sort" data-intel-sort><option value="new">Newest added</option><option value="vendor">Vendor</option></select></label>
-        <button type="button" class="button line" data-intel-refresh>Refresh feed</button>
       </div>
       <ul class="kev" data-intel-results></ul>
       <div class="intel-foot">
         <p role="status" data-intel-status>Open the official feed to view catalog entries.</p>
-        <button type="button" class="button line" data-intel-more hidden>Show more records</button>
+        <button type="button" class="link" data-intel-refresh hidden>Refresh feed</button>
+        <button type="button" class="link" data-intel-more hidden>Show more records</button>
       </div>
     </div>
   </div>
@@ -141,6 +138,7 @@ import Icon from './Icon.astro';
 
   if (panel && controls && refresh) {
     controls.hidden = false;
+    refresh.hidden = false;
     refresh.addEventListener('click', () => { void update(); });
     [search, sort].forEach(control => control?.addEventListener('input', () => { displayCount = 5; render(); }));
     more?.addEventListener('click', () => { displayCount += 5; render(); });

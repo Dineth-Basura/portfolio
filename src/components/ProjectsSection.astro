@@ -1,5 +1,4 @@
 ---
-import Icon from './Icon.astro';
 import ProjectVisual from './ProjectVisual.astro';
 import {profile,site} from '../lib/data';
 import type {CollectionEntry} from 'astro:content';
@@ -13,7 +12,7 @@ const external=(url:string)=>url.startsWith('/')?{}:{target:'_blank',rel:'noopen
 <section class="wrap section" id="projects">
   <div class="section-head">
     <div><h2>Projects</h2><p>{site.projectsIntro}</p></div>
-    <div class="segmented project-filters" role="group" aria-label="Filter projects" hidden>
+    <div class="filters project-filters" role="group" aria-label="Filter projects" hidden>
       {categories.map((category,index)=><button type="button" data-filter={category} aria-pressed={index===0?'true':'false'}>{category}</button>)}
     </div>
   </div>
@@ -27,14 +26,13 @@ const external=(url:string)=>url.startsWith('/')?{}:{target:'_blank',rel:'noopen
         <h3><a href={`/projects/${id}/`}>{data.title}</a></h3>
         <p>{data.description}</p>
       </div>
-      <p class="project-tech">{data.technologies.join(', ')}</p>
       <div class="project-links">
-        {data.demo&&<a class="link" href={data.demo} {...external(data.demo)}>{data.demoLabel||'Demo'} <Icon name="arrow" size={18}/></a>}
-        <a class="link" href={data.repository} target="_blank" rel="noopener noreferrer" aria-label={`${data.title} code on GitHub`}><Icon name="github" size={18}/> Code</a>
+        {data.demo&&<a class="link" href={data.demo} {...external(data.demo)}>{data.demoLabel||'Demo'}</a>}
+        <a class="link" href={data.repository} target="_blank" rel="noopener noreferrer" aria-label={`${data.title} code on GitHub`}>Code</a>
       </div>
     </article>)}
   </div>
-  <a class="link" href={profile.github} target="_blank" rel="noopener noreferrer">Explore more on GitHub <Icon name="arrow" size={18}/></a>
+  <a class="link" href={profile.github} target="_blank" rel="noopener noreferrer">Explore more on GitHub</a>
 </section>
 <script>
   const filters=[...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];

@@ -9,7 +9,7 @@ test('responsive layouts, assets, and both themes',async({page})=>{
   await page.goto('/');await page.evaluate(t=>{localStorage.setItem('db-theme',t);document.documentElement.dataset.theme=t;},theme);
   for(const width of [320,375,768,1024,1440]){
    await page.setViewportSize({width,height:1000});await page.goto('/');await page.evaluate(()=>document.fonts.ready);
-   await expect(page.locator('h1')).toContainText('DINETH');
+   await expect(page.locator('h1')).toContainText('Dineth');
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    const portrait=page.locator('.hero-figure');await portrait.scrollIntoViewIfNeeded();await expect.poll(()=>portrait.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);await page.evaluate(()=>scrollTo(0,0));
    await page.screenshot({path:`test-results/home-${theme}-${width}.png`,fullPage:true});
@@ -39,16 +39,14 @@ test('all project routes, internal links, CMS and draft controls',async({page,re
 });
 test('WCAG AA automated checks in both themes',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
- // Let the colour transition land first, or axe reads a half-switched colour.
- const setTheme=(theme:string)=>page.evaluate(async t=>{document.documentElement.dataset.theme=t;for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);},theme);
  for(const theme of ['dark','light']){
-  await page.goto('/');await setTheme(theme);
+  await page.goto('/');await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
-  await page.goto('/projects/network-port-scanner/');await setTheme(theme);
+  await page.goto('/projects/network-port-scanner/');await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
   const detail=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(detail.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
  }
 });
 test('no JavaScript and reduced motion remain usable',async({browser})=>{
  const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:800}});const page=await ctx.newPage();await page.goto('http://127.0.0.1:4321/');await expect(page.locator('h1')).toBeVisible();await expect(page.locator('.project')).toHaveCount(13);await expect(page.locator('.project-filters')).toBeHidden();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await ctx.close();
- const reduced=await browser.newContext({reducedMotion:'reduce'});const reducedPage=await reduced.newPage();await reducedPage.goto('http://127.0.0.1:4321/');await expect(reducedPage.locator('.motion-toggle')).toBeHidden();await expect(reducedPage.locator('.wave-front').first()).toHaveCSS('animation-name','none');await reduced.close();
+ const reduced=await browser.newContext({reducedMotion:'reduce'});const reducedPage=await reduced.newPage();await reducedPage.goto('http://127.0.0.1:4321/');await expect(reducedPage.locator('.motion-toggle')).toBeHidden();await expect(reducedPage.locator('.wave path').first()).toHaveCSS('animation-name','none');await reduced.close();
 });
