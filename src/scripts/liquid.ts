@@ -1,4 +1,4 @@
-// Liquid copper surfaces. One shader, two uses:
+// Liquid surfaces: pearl silk in the light theme, copper in the dark one. One shader, two uses:
 //  - "flood": the opaque hero and contact grounds, stirred by the cursor.
 //  - "drift": a faint transparent light behind the rest of the homepage that
 //    wakes up while the visitor scrolls and settles again afterwards.
@@ -6,7 +6,7 @@
 // the tab is hidden, and draws one still frame when motion is switched off.
 const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FRAGMENT = `precision highp float;
-uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform float uPull;uniform float uScroll;uniform float uDrift;uniform float uZoom;
+uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform float uPull;uniform float uScroll;uniform float uDrift;uniform float uZoom;uniform float uPale;
 float height(vec2 p,float t){
  for(int i=1;i<6;i++){
   float k=float(i);
@@ -30,8 +30,9 @@ void main(){
  float sheen=pow(max(dot(reflect(-l,n),vec3(0.,0.,1.)),0.),18.);
  if(uDrift>0.){
   float glow=smoothstep(.45,1.,h)*.55+sheen*.5;
-  float a=glow*uDrift;
-  gl_FragColor=vec4(vec3(1.,.42,.16)*a,a);
+  float a=glow*uDrift*mix(1.,1.5,uPale);
+  vec3 tint=mix(vec3(1.,.42,.16),mix(vec3(1.,.70,.52),vec3(.70,.80,1.),smoothstep(.2,.9,uv.x+.25*sin(p.y))),uPale);
+  gl_FragColor=vec4(tint*a,a);
   return;
  }
  vec3 low=vec3(.870,.290,.050);vec3 mid=vec3(.957,.380,.100);vec3 high=vec3(1.,.560,.270);
@@ -39,7 +40,10 @@ void main(){
  c=mix(c,high,smoothstep(.55,1.,h)*.75);
  c*=.86+.22*lit;c+=vec3(1.,.80,.62)*sheen*.2;
  c=max(c,vec3(.860,.285,.045));
- gl_FragColor=vec4(c,1.);
+ vec3 blush=mix(vec3(1.,.835,.745),vec3(.885,.905,.985),.42+.42*sin(p.x*.42-p.y*.3+1.2));
+ vec3 pearl=mix(blush,vec3(1.,.965,.935),smoothstep(.12,.85,h));
+ pearl=pearl*(.93+.085*lit)+sheen*.22;
+ gl_FragColor=vec4(mix(c,min(pearl,1.),uPale),1.);
 }`;
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -65,7 +69,7 @@ function start(canvas: HTMLCanvasElement) {
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(gl.getAttribLocation(program, 'a'), 2, gl.FLOAT, false, 0, 0);
   const uniform = (name: string) => gl.getUniformLocation(program, name);
-  const u = {res: uniform('uRes'), time: uniform('uTime'), mouse: uniform('uMouse'), pull: uniform('uPull'), scroll: uniform('uScroll'), drift: uniform('uDrift'), zoom: uniform('uZoom')};
+  const u = {res: uniform('uRes'), time: uniform('uTime'), mouse: uniform('uMouse'), pull: uniform('uPull'), scroll: uniform('uScroll'), drift: uniform('uDrift'), zoom: uniform('uZoom'), pale: uniform('uPale')};
 
   const area = canvas.parentElement!;
   const step = drift ? 1000 / 30 : 1000 / 48;
@@ -78,6 +82,7 @@ function start(canvas: HTMLCanvasElement) {
     gl.uniform2f(u.mouse, x, y);
     gl.uniform1f(u.pull, pull);
     gl.uniform1f(u.scroll, drift ? flow * .55 : flow * .3);
+    gl.uniform1f(u.pale, document.documentElement.dataset.theme === 'dark' ? 0 : 1);
     gl.uniform1f(u.drift, drift ? .05 + energy * .13 : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
@@ -124,6 +129,7 @@ function start(canvas: HTMLCanvasElement) {
     }, {passive: true});
     area.parentElement?.addEventListener('pointerleave', () => { toPull = 0; });
   }
+  new MutationObserver(draw).observe(document.documentElement, {attributeFilter: ['data-theme']});
   document.addEventListener('visibilitychange', wake);
   document.addEventListener('motionchange', wake);
   reduced.addEventListener('change', wake);

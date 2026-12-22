@@ -14,8 +14,8 @@ additionalRepositories:
   - https://github.com/IT24102850/RescuePulse
 visual: generic
 screenshots: []
-image: /images/projects/rescuepulse-v3.webp
-imageAlt: Conceptual illustration for RescuePulse
+image: /images/projects/rescuepulse-v4.webp
+imageAlt: A lifebuoy with a copper heartbeat line running through it
 imageType: concept
 ---
 

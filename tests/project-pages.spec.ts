@@ -10,10 +10,10 @@ test('every project is on the page at once and filters narrow the list',async({p
  await filters.first().click();await expect(visible).toHaveCount(13);
 });
 
-test('listed projects reveal their cover on hover and keyboard focus',async({page})=>{
+test('listed projects show their picture and lift it on hover and keyboard focus',async({page})=>{
  await page.setViewportSize({width:1440,height:900});await page.goto('/');
  const row=page.locator('.project-row').first();const cover=row.locator('.project-cover');
- await expect(cover).toHaveCSS('opacity','0');await row.hover();await expect(cover).toHaveCSS('opacity','1');
- await page.mouse.move(0,0);await expect(cover).toHaveCSS('opacity','0');
- await row.locator('h3 a').focus();await page.keyboard.press('Tab');await expect(cover).toHaveCSS('opacity','1');
+ await expect(cover).toBeVisible();await expect(cover).toHaveCSS('transform','none');await row.hover();await expect(cover).not.toHaveCSS('transform','none');
+ await page.mouse.move(0,0);await expect(cover).toHaveCSS('transform','none');
+ await row.locator('h3 a').focus();await page.keyboard.press('Tab');await expect(cover).not.toHaveCSS('transform','none');
 });

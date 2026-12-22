@@ -4,7 +4,9 @@ import Icon from '../components/Icon.astro';
 import TerminalGate from '../components/terminal/TerminalGate.astro';
 import '../styles/global.css';
 import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource/mea-culpa/latin-400.css';
 import '@fontsource/ibm-plex-mono/400.css';
+import penFont from '@fontsource/mea-culpa/files/mea-culpa-latin-400-normal.woff2?url';
 import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 interface Props { title?:string; description?:string; }
 const {title=site.title,description=site.description}=Astro.props;
@@ -17,16 +19,17 @@ const nav=site.navigation.filter(n=>(n.id!=='certifications'||site.showCertifica
 <html lang="en">
 <head>
  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
- <title>{title}</title><meta name="description" content={description}/><meta name="theme-color" content={home?'#f4611a':'#0e0c0b'}/>
+ <title>{title}</title><meta name="description" content={description}/><meta name="theme-color" content="#fff3ec"/>
  {canonical&&<link rel="canonical" href={canonical}/>}
  <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/>
  {canonical&&<meta property="og:url" content={canonical}/>}
  <meta property="og:image" content={Astro.site?new URL(site.socialImage,Astro.site):site.socialImage}/><meta property="og:image:alt" content={`${profile.name} — cybersecurity and software development`}/>
  <meta name="twitter:card" content="summary_large_image"/>
  <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin/>
+ <link rel="preload" href={penFont} as="font" type="font/woff2" crossorigin/>
  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
  {Astro.site&&<link rel="sitemap" href="/sitemap-index.xml"/>}
- <script is:inline>(()=>{const root=document.documentElement;let theme='dark';try{const saved=localStorage.getItem('db-theme');if(saved==='light')theme=saved;if(localStorage.getItem('db-motion')==='off')root.classList.add('motion-off');}catch{}root.dataset.theme=theme;})()</script>
+ <script is:inline>(()=>{const root=document.documentElement;let theme='light';try{const saved=localStorage.getItem('db-theme');if(saved==='dark')theme=saved;if(localStorage.getItem('db-motion')==='off')root.classList.add('motion-off');}catch{}root.dataset.theme=theme;})()</script>
  <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Person',name:profile.fullName,description:profile.role,...(Astro.site?{url:Astro.site.href}:{}),sameAs:[profile.github,profile.linkedin],affiliation:{'@type':'CollegeOrUniversity',name:'Sri Lanka Institute of Information Technology'}}).replace(/</g,'\\u003c')}/>
 </head>
 <body class:list={[{home}]}>

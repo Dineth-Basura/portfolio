@@ -1,0 +1,24 @@
+---
+// The hero name, written on with a pen. Outlines come from the calligraphy font and the
+// mask strokes from scripts/signature.py. If the profile name changes and the strokes have
+// not been generated again, it falls back to plain text in the same font.
+import signature from '../data/signature.json';
+import {profile} from '../lib/data';
+const current=signature.text===profile.name;
+const START=.35;
+---
+<h1 class="hero-name">
+  <span class:list={{'sr-only':current}}>{profile.name}</span>
+  {current&&signature.words.map((word,w)=>{
+    const [x0,y0,x1,y1]=word.box;
+    return <svg class="signature" viewBox={`${x0} ${-y1} ${x1-x0} ${y1-y0}`} style={`--units:${x1-x0}`} aria-hidden="true">
+      <g transform="scale(1 -1)">{word.glyphs.map((glyph,g)=><g transform={`translate(${glyph.x} 0)`}>
+        <mask id={`ink-${w}-${g}`} maskUnits="userSpaceOnUse" x="-900" y="-900" width="3000" height="3000">
+          {glyph.strokes.map(stroke=><path d={stroke.d} pathLength="1" stroke-width={stroke.w} style={`--at:${(START+stroke.at).toFixed(3)}s;--for:${stroke.for}s`}/>)}
+          <rect x="-900" y="-900" width="3000" height="3000" style={`--at:${(START+glyph.end+.12).toFixed(3)}s`}/>
+        </mask>
+        <path class="ink" d={glyph.d} mask={`url(#ink-${w}-${g})`}/>
+      </g>)}</g>
+    </svg>;
+  })}
+</h1>

@@ -17,8 +17,8 @@ demo: /soul27/
 demoLabel: Soul27
 visual: generic
 screenshots: []
-image: /images/projects/soul27-v1.webp
-imageAlt: The Soul27 S27 logo in glass gold on a black background
+image: /images/projects/soul27-v4.webp
+imageAlt: The S27 logo as bent gold glass on a soft apricot backdrop
 imageType: concept
 ---
 

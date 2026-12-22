@@ -17,8 +17,8 @@ additionalRepositories:
   - https://github.com/It24100927/GYM-Management-System
 visual: gym
 screenshots: []
-image: /images/projects/gym-management-v3.webp
-imageAlt: Conceptual illustration for Gym Management System
+image: /images/projects/gym-management-v4.webp
+imageAlt: A porcelain dumbbell with a copper bar
 imageType: concept
 ---
 

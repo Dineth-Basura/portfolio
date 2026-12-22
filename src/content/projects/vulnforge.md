@@ -7,8 +7,8 @@ date: "2026"
 order: 0
 featured: true
 repository: https://github.com/Dineth-Basura/VulnForge
-image: /images/projects/vulnforge-v3.webp
-imageAlt: Charcoal and copper concept artwork for vulnforge
+image: /images/projects/vulnforge-v4.webp
+imageAlt: A porcelain shield with a copper check mark, circled by scanning rings
 imageType: concept
 visual: network
 ---

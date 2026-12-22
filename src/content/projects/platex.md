@@ -17,8 +17,8 @@ repository: https://github.com/Dineth-Basura/PlateX-AI-License-Plate-Detection-R
 additionalRepositories: []
 visual: plate
 screenshots: []
-image: /images/projects/platex-v3.webp
-imageAlt: Conceptual illustration for PlateX
+image: /images/projects/platex-v4.webp
+imageAlt: A PLATEX number plate framed by copper detection corners and a magnifying glass
 imageType: concept
 ---
 

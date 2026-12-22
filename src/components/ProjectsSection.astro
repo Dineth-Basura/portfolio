@@ -2,11 +2,14 @@
 import ProjectVisual from './ProjectVisual.astro';
 import {profile,site} from '../lib/data';
 import type {CollectionEntry} from 'astro:content';
+import {existsSync} from 'node:fs';
 interface Props {projects:CollectionEntry<'projects'>[]}
 const {projects}=Astro.props;
 const categories=['All',...new Set(projects.map(p=>p.data.category))];
 const LEADS=2,TILES=6;
 const size=(index:number)=>index<LEADS?'lead':index<TILES?'tile':'row';
+// Sixteen frames of the same object turning; scrolling plays them (see .project-turn).
+const turn=(id:string,index:number)=>{const file=`/images/projects/turn/${id}.webp`;return index<TILES&&existsSync(`public${file}`)?file:undefined;};
 const external=(url:string)=>url.startsWith('/')?{}:{target:'_blank',rel:'noopener noreferrer'};
 ---
 <section class="wrap section" id="projects">
@@ -20,7 +23,8 @@ const external=(url:string)=>url.startsWith('/')?{}:{target:'_blank',rel:'noopen
   <div class="projects" id="project-results">
     {projects.map(({id,data},index)=><article class={`project project-${size(index)}`} data-category={data.category}>
       <a class="project-cover" href={`/projects/${id}/`} aria-label={`Read ${data.title} case study`}>
-        {data.image?<img src={data.image} alt={data.imageAlt||data.title} width="512" height="512" loading="lazy" decoding="async"/>:<ProjectVisual title={data.title}/>}
+        {data.image?<img src={data.image} alt={data.imageAlt||data.title} width="900" height="900" loading="lazy" decoding="async"/>:<ProjectVisual title={data.title}/>}
+        {turn(id,index)&&<img class="project-turn" src={turn(id,index)} alt="" loading="lazy" decoding="async"/>}
       </a>
       <div class="project-text">
         <h3><a href={`/projects/${id}/`}>{data.title}</a></h3>

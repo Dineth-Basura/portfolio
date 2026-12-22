@@ -13,8 +13,8 @@ additionalRepositories:
   - https://github.com/JayashanManodya/RailLink
 visual: generic
 screenshots: []
-image: /images/projects/raillink-v3.webp
-imageAlt: Conceptual illustration for RailLink
+image: /images/projects/raillink-v4.webp
+imageAlt: A toy train on a circular copper track around porcelain trees
 imageType: concept
 ---
 

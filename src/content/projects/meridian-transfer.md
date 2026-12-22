@@ -16,8 +16,8 @@ repository: https://github.com/Dineth-Basura/meridian-transfer-ctf-platform
 additionalRepositories: []
 visual: network
 screenshots: []
-image: /images/projects/meridian-transfer-v3.webp
-imageAlt: Conceptual illustration for Meridian Transfer
+image: /images/projects/meridian-transfer-v4.webp
+imageAlt: An armillary globe of six porcelain and copper rings around a copper core
 imageType: concept
 ---
 

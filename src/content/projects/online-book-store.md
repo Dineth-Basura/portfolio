@@ -17,8 +17,8 @@ repository: https://github.com/Dineth-Basura/Online_Book_Store
 additionalRepositories: []
 visual: book
 screenshots: []
-image: /images/projects/online-book-store-v3.webp
-imageAlt: Conceptual illustration for Online Book Store
+image: /images/projects/online-book-store-v4.webp
+imageAlt: A stack of porcelain and copper books with one lying open on top
 imageType: concept
 ---
 

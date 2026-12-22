@@ -15,8 +15,8 @@ repository: https://github.com/Dineth-Basura/Network-port-Scanner
 additionalRepositories: []
 visual: network
 screenshots: []
-image: /images/projects/network-port-scanner-v3.webp
-imageAlt: Conceptual illustration for Network Port Scanner
+image: /images/projects/network-port-scanner-v4.webp
+imageAlt: A field of porcelain ports with four lit in copper under a scanning beacon
 imageType: concept
 ---
 

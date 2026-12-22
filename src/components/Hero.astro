@@ -1,12 +1,12 @@
 ---
 import Liquid from './Liquid.astro';
 import Wave from './Wave.astro';
+import Signature from './Signature.astro';
 import {profile,site} from '../lib/data';
-const [first,...rest]=profile.name.split(' ');
 ---
 <section id="home" class="hero flood" data-flood>
   <Liquid/>
-  <h1 class="hero-name"><span>{first}</span> <span>{rest.join(' ')}</span></h1>
+  <Signature/>
   <div class="hero-copy">
     <p class="hero-role">Building tools. Strengthening defenses.</p>
     <div class="actions">

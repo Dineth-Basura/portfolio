@@ -15,8 +15,8 @@ repository: https://github.com/Dineth-Basura/password-toolkit
 additionalRepositories: []
 visual: password
 screenshots: []
-image: /images/projects/password-toolkit-v3.webp
-imageAlt: Conceptual illustration for Password Strength Checker
+image: /images/projects/password-toolkit-v4.webp
+imageAlt: A porcelain padlock with a copper shackle and a strength meter
 imageType: concept
 ---
 

@@ -12,8 +12,8 @@ repository: https://github.com/Dineth-Basura/Ace---Photographers-Booking-Java-We
 additionalRepositories: []
 visual: generic
 screenshots: []
-image: /images/projects/ace-photographers-v3.webp
-imageAlt: Conceptual illustration for Ace Photographers Booking
+image: /images/projects/ace-photographers-v4.webp
+imageAlt: A porcelain camera with a copper lens ring
 imageType: concept
 ---
 

@@ -31,6 +31,6 @@ test('API and network errors retain the message for retry',async({page})=>{
 });
 test('education ordering, project covers, and conceptual labels',async({page,request})=>{
  await page.goto('/');const entries=page.locator('#experience .timeline li');await expect(entries).toHaveCount(2);await expect(entries.nth(0)).toContainText('G.C.E. Advanced Level');await expect(entries.nth(0)).toContainText('Technology stream');await expect(entries.nth(1)).toContainText('BSc (Hons) in Information Technology');await expect(page.locator('#experience')).toContainText('Sri Lanka Institute');await expect(page.locator('#activities')).toContainText('WSO2');await expect(page.locator('#experience')).not.toContainText('Ballerina');
- const images=page.locator('.project-cover img');await expect(images).toHaveCount(13);for(const src of await images.evaluateAll(es=>es.map(e=>e.getAttribute('src')!)))expect((await request.get(src)).ok(),src).toBe(true);
- await page.goto('/projects/network-port-scanner/');await expect(page.locator('.case-cover img')).toHaveAttribute('src',/network-port-scanner-v3.webp$/);await expect(page.locator('.concept-note')).toBeVisible();
+ const images=page.locator('.project-cover img:not(.project-turn)');await expect(images).toHaveCount(13);for(const src of await images.evaluateAll(es=>es.map(e=>e.getAttribute('src')!)))expect((await request.get(src)).ok(),src).toBe(true);
+ await page.goto('/projects/network-port-scanner/');await expect(page.locator('.case-cover img')).toHaveAttribute('src',/network-port-scanner-v4.webp$/);await expect(page.locator('.concept-note')).toBeVisible();
 });
