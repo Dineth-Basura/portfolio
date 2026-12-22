@@ -39,10 +39,12 @@ test('all project routes, internal links, CMS and draft controls',async({page,re
 });
 test('WCAG AA automated checks in both themes',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
+ // Let the colour transition land first, or axe reads a half-switched colour.
+ const setTheme=(theme:string)=>page.evaluate(async t=>{document.documentElement.dataset.theme=t;for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);},theme);
  for(const theme of ['dark','light']){
-  await page.goto('/');await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+  await page.goto('/');await setTheme(theme);
   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
-  await page.goto('/projects/network-port-scanner/');await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+  await page.goto('/projects/network-port-scanner/');await setTheme(theme);
   const detail=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(detail.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
  }
 });
