@@ -22,9 +22,9 @@
     }
   ],
   "windows": {
-    "versionName": "1.0.0",
-    "url": "https://github.com/Dineth-Basura/portfolio/releases/download/soul27-windows-1.0.0/Soul27-Setup-1.0.0.exe",
-    "size": 117983425,
+    "versionName": "1.0.4",
+    "url": "https://github.com/Dineth-Basura/portfolio/releases/download/soul27-windows-1.0.0/Soul27-Setup-1.0.4.exe",
+    "size": 141420779,
     "minWindows": "Windows 10 / 11 (64-bit)"
   }
 }
