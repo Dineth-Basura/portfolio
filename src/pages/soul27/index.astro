@@ -105,12 +105,16 @@ const icons: Record<string, string> = {
   </section>}
 
   <footer data-reveal>
-   <a class="download small" href={latest.apk} download><span class="label">Get Soul27</span></a>
+   <a class="download small" href={latest.apk} data-windows={soul27.windows.url} download><span class="label">Get Soul27</span></a>
    <p>Soul27 is free software built on <a href="https://github.com/TeamNewPipe/NewPipeExtractor" target="_blank" rel="noopener noreferrer">NewPipe Extractor</a> (GPL-3.0). <a href={soul27.source} target="_blank" rel="noopener noreferrer">Get the source code</a>.</p>
    <p>Made by <a href="/">Dineth Basura</a>.</p>
   </footer>
  </main>
  <script>
+  // The closing button offers the APK; on a Windows PC it gives the installer instead.
+  const get = document.querySelector<HTMLAnchorElement>('a[data-windows]');
+  if (get?.dataset.windows && /Windows NT/.test(navigator.userAgent)) get.href = get.dataset.windows;
+
   const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
    document.documentElement.classList.add('js-reveal');
