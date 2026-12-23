@@ -11,7 +11,7 @@ date: "2026"
 order: 0
 featured: true
 visible: true
-repository: https://github.com/Dineth-Basura/portfolio/deployments/Production
+repository: https://github.com/Dineth-Basura/portfolio/releases
 additionalRepositories: []
 demo: /soul27/
 demoLabel: Soul27
