@@ -32,7 +32,7 @@ const external=(url:string)=>url.startsWith('/')?{}:{target:'_blank',rel:'noopen
       </div>
       <div class="project-links">
         {data.demo&&<a class="link" href={data.demo} {...external(data.demo)}>{data.demoLabel||'Demo'}</a>}
-        <a class="link" href={data.repository} target="_blank" rel="noopener noreferrer" aria-label={`${data.title} code on GitHub`}>Code</a>
+        <a class="link" href={data.repository} target="_blank" rel="noopener noreferrer" aria-label={`${data.title} code${data.repository.includes("github.com")?" on GitHub":""}`}>Code</a>
       </div>
     </article>)}
   </div>
